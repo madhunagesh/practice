@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>{{ headingText }}</h2>
+
+<mat-dialog-content class="user-dialog-content">
+  <form [formGroup]="userForm" class="user-form">
+
+    <!-- First Row -->
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstname" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastname" />
+      </mat-form-field>
+    </div>
+
+    <!-- Second Row -->
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Gender</mat-label>
+        <mat-select formControlName="gender">
+          <mat-option value="Male">Male</mat-option>
+          <mat-option value="Female">Female</mat-option>
+          <mat-option value="Other">Other</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Father Name</mat-label>
+        <input matInput formControlName="fathername" />
+      </mat-form-field>
+    </div>
+
+    <!-- Third Row -->
+    <div class="form-row">
+  <mat-form-field appearance="outline" class="form-field">
+  <mat-label>Date of Birth</mat-label>
+  <input
+    matInput
+    [matDatepicker]="picker"
+    formControlName="birthdate"
+    [min]="minDate"
+    [max]="maxDate"
+  />
+  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker
+    #picker
+    [startAt]="startAt"
+    startView="multi-year">
+  </mat-datepicker>
+</mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Place</mat-label>
+        <input matInput formControlName="place" />
+      </mat-form-field>
+    </div>
+
+    <!-- Email -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+      <mat-error *ngIf="userForm.get('email')?.hasError('required')">Email is required</mat-error>
+      <mat-error *ngIf="userForm.get('email')?.hasError('email')">Invalid email format</mat-error>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="dialog-actions">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-flat-button color="primary" [disabled]="userForm.invalid" (click)="onSubmit()">Save</button>
+</mat-dialog-actions>

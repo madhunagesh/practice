@@ -1,0 +1,29 @@
+<button mat-button [matMenuTriggerFor]="userMenu" class="user-btn">
+  <ng-container *ngIf="user?.profileImageUrl; else defaultIcon">
+    <img [src]="user.profileImageUrl" class="avatar" />
+  </ng-container>
+  <ng-template #defaultIcon>
+    <mat-icon>account_circle</mat-icon>
+  </ng-template>
+  <span class="user-name">{{ user?.firstName || 'User' }}</span>
+</button>
+
+<mat-menu #userMenu="matMenu" class="user-menu-panel">
+  <div class="menu-header">
+    <img *ngIf="user?.profileImageUrl" [src]="user.profileImageUrl" class="avatar-lg" />
+    <mat-icon *ngIf="!user?.profileImageUrl" class="avatar-lg">account_circle</mat-icon>
+    <div class="user-info">
+      <strong>{{ user?.firstName }}</strong> <br/>
+      <small class="text-muted">{{ user?.email }}</small>
+    </div>
+  </div>
+  <mat-divider></mat-divider>
+   <button mat-menu-item (click)="changepassword()">
+    <mat-icon>password</mat-icon>
+    <span>ChangePassword</span>
+  </button>
+  <button mat-menu-item (click)="onLogout()">
+    <mat-icon>logout</mat-icon>
+    <span>Logout</span>
+  </button>
+</mat-menu>

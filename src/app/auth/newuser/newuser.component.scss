@@ -1,0 +1,46 @@
+.user-dialog-content {
+  padding: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.form-field {
+  flex: 1;
+  min-width: 220px;
+}
+
+.full-width {
+  width: 100%;
+}
+.snackbar-success {
+  background-color: #4caf50; /* green */
+  color: #fff;
+  font-weight: bold;
+}
+.dialog-actions {
+  padding: 16px;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-field {
+    width: 100%;
+  }
+}
